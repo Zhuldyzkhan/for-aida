@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aida ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    padding:20px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+h2{font-size:26px;}
+p{font-size:18px; line-height:1.5;}
+
+input{
+    padding:14px;
+    font-size:18px;
+    border-radius:12px;
+    border:none;
+    width:80%;
+    margin-top:15px;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:14px 25px;
+    font-size:18px;
+    border-radius:12px;
+    border:none;
+    background:#ff0066;
+    color:white;
+    width:80%;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+img{
+    width:90%;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+#counter{
+    margin-top:15px;
+    font-size:16px;
+    color:#ff99cc;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="https://music.apple.com/kz/song/%D0%BB%D1%8E%D0%B1%D0%B8-%D0%BC%D0%B5%D0%BD%D1%8F/1709640036" loop></audio>
+
+<div class="container">
+<h2 id="title">💖 Love Challenge 💖</h2>
+<p id="question">Введи своё имя</p>
+<input type="text" id="answer">
+<button onclick="checkAnswer()">Продолжить</button>
+<div id="counter"></div>
+</div>
+
+<script>
+
+let level = 1;
+
+function checkAnswer(){
+    let input = document.getElementById("answer").value.trim();
+
+    if(level === 1 && input.toLowerCase() === "аида"){
+        level = 2;
+        next("Теперь введи свой день рождения 🎂");
+    }
+    else if(level === 2 && input === "06.08.2004"){
+        level = 3;
+        next("Дата, когда я впервые влюбился в тебя 💕");
+    }
+    else if(level === 3 && input === "26.05.2023"){
+        level = 4;
+        next("Дата, когда мы начали встречаться 💑");
+    }
+    else if(level === 4 && input === "05.09.2023"){
+        finalScreen();
+    }
+    else{
+        alert("Подумай ещё ❤️");
+    }
+}
+
+function next(question){
+    document.getElementById("question").innerHTML = question;
+    document.getElementById("answer").value = "";
+}
+
+function finalScreen(){
+
+    document.getElementById("bgMusic").play();
+
+    document.querySelector(".container").innerHTML =
+    "<h2>Аида 💖</h2>" +
+    "<p>26.05.2023 — ты стала моей мечтой.<br>" +
+    "05.09.2023 — ты стала моей девушкой.<br><br>" +
+    "Каждый день с тобой — лучший день моей жизни ✨<br><br>" +
+    "Будешь со мной навсегда? 💍</p>" +
+    "<button onclick='yes()'>Да 💖</button>" +
+    "<button id='noBtn' ontouchstart='moveNo()'>Нет</button>" +
+    "<div id='counter'></div>" +
+    "<img src='/Users/zhuldyzkhan/Pictures/Photos Library.photoslibrary/scopes/cloudsharing/data/17826780496/CF0B78B6-AC3F-4971-BF31-89788B709067/8E192598-F4DE-48A0-A6F0-C9A2C3F4BE06.JPG'>";
+
+    startCounter();
+}
+
+function yes(){
+    alert("Ты сделала меня самым счастливым ❤️");
+}
+
+function moveNo(){
+    let btn = document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+function startCounter(){
+    let startDate = new Date("2023-09-05");
+
+    setInterval(function(){
+        let now = new Date();
+        let diff = now - startDate;
+
+        let days = Math.floor(diff/(1000*60*60*24));
+        let hours = Math.floor((diff/(1000*60*60))%24);
+
+        document.getElementById("counter").innerHTML =
+        "Мы вместе уже: " + days + " дней и " + hours + " часов ❤️";
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
